@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PCW - The Rivals Clan</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">PCW <span>THE RIVALS CLAN</span></div>
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#wiki">Wiki</a>
+      <a href="#clan">Clan</a>
+      <a href="#trade">Trade</a>
+      <a href="#chat">Chat</a>
+      <a href="#ai">PCW AI</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="home" class="hero">
+      <div>
+        <p class="eyebrow">ROBLOX RIVALS COMMUNITY</p>
+        <h1>PCW – THE RIVALS CLAN</h1>
+        <p class="hero-text">
+          Game info, clan updates, strategies, trading, community chat and PCW AI — all in one place.
+        </p>
+        <div class="hero-buttons">
+          <a class="btn primary" href="#wiki">Explore the Wiki</a>
+          <a class="btn secondary" href="#clan">Meet the Clan</a>
+        </div>
+      </div>
+
+      <div class="hero-card">
+        <div class="status-dot"></div>
+        <h3>Clan Status</h3>
+        <p>Website Prototype: Online</p>
+        <p>Members: Coming soon</p>
+        <p>Next Event: Add one here</p>
+      </div>
+    </section>
+
+    <section id="wiki" class="section">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">PCW KNOWLEDGE BASE</p>
+          <h2>Rivals Wiki</h2>
+        </div>
+        <input id="wikiSearch" type="search" placeholder="Search the wiki..." />
+      </div>
+
+      <div id="wikiGrid" class="grid">
+        <article class="card wiki-card" data-search="weapons guns loadouts">
+          <div class="icon">🎯</div>
+          <h3>Weapons</h3>
+          <p>Stats, strengths, weaknesses and loadout ideas.</p>
+          <button class="small-btn" onclick="openInfo('Weapons')">Open</button>
+        </article>
+
+        <article class="card wiki-card" data-search="maps arenas locations routes">
+          <div class="icon">🗺️</div>
+          <h3>Maps</h3>
+          <p>Map layouts, routes, useful positions and tips.</p>
+          <button class="small-btn" onclick="openInfo('Maps')">Open</button>
+        </article>
+
+        <article class="card wiki-card" data-search="modes game modes rules">
+          <div class="icon">🏆</div>
+          <h3>Game Modes</h3>
+          <p>Rules and strategies for each Rivals mode.</p>
+          <button class="small-btn" onclick="openInfo('Game Modes')">Open</button>
+        </article>
+
+        <article class="card wiki-card" data-search="tips tricks strategies movement aim">
+          <div class="icon">⚡</div>
+          <h3>Tips & Strategies</h3>
+          <p>Movement, teamwork, positioning and practice tips.</p>
+          <button class="small-btn" onclick="openInfo('Tips & Strategies')">Open</button>
+        </article>
+
+        <article class="card wiki-card" data-search="updates patch notes news">
+          <div class="icon">📢</div>
+          <h3>Updates</h3>
+          <p>Patch notes and important game changes.</p>
+          <button class="small-btn" onclick="openInfo('Updates')">Open</button>
+        </article>
+
+        <article class="card wiki-card" data-search="items skins cosmetics">
+          <div class="icon">🎒</div>
+          <h3>Items</h3>
+          <p>Collectibles, cosmetics and other useful info.</p>
+          <button class="small-btn" onclick="openInfo('Items')">Open</button>
+        </article>
+      </div>
+    </section>
+
+    <section id="clan" class="section">
+      <p class="eyebrow">OUR TEAM</p>
+      <h2>PCW Clan</h2>
+      <div class="grid">
+        <div class="card member"><div class="avatar">P</div><h3>PCW Leader</h3><p>Add Roblox username</p></div>
+        <div class="card member"><div class="avatar">1</div><h3>Member 1</h3><p>Add role here</p></div>
+        <div class="card member"><div class="avatar">2</div><h3>Member 2</h3><p>Add role here</p></div>
+      </div>
+    </section>
+
+    <section id="trade" class="section split">
+      <div>
+        <p class="eyebrow">COMMUNITY</p>
+        <h2>Trading Board</h2>
+        <p>Post what you are offering and what you are looking for.</p>
+        <div class="notice">
+          Keep trades inside the game. Never share passwords, payment details or personal information.
+        </div>
+      </div>
+
+      <form class="panel" id="tradeForm">
+        <label>Your name
+          <input id="tradeName" required placeholder="Player name" />
+        </label>
+        <label>Offering
+          <input id="tradeOffer" required placeholder="What are you offering?" />
+        </label>
+        <label>Looking for
+          <input id="tradeWant" required placeholder="What do you want?" />
+        </label>
+        <button class="btn primary" type="submit">Post Trade</button>
+      </form>
+    </section>
+
+    <section class="section">
+      <div id="tradePosts" class="grid"></div>
+    </section>
+
+    <section id="chat" class="section split">
+      <div>
+        <p class="eyebrow">CLAN LOUNGE</p>
+        <h2>Community Chat</h2>
+        <p>This demo works only on your own browser. Later, we'll connect it to a real database so everyone can chat together.</p>
+      </div>
+      <div class="panel">
+        <div id="chatMessages" class="messages">
+          <p><strong>PCW Bot:</strong> Welcome to the clan chat 👋</p>
+        </div>
+        <div class="chat-row">
+          <input id="chatInput" placeholder="Type a message..." />
+          <button class="small-btn" onclick="sendChat()">Send</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="ai" class="section split">
+      <div>
+        <p class="eyebrow">ASK PCW</p>
+        <h2>PCW AI</h2>
+        <p>This is a demo assistant for now. Later we'll connect it to a real AI model and your Rivals wiki.</p>
+      </div>
+      <div class="panel">
+        <div id="aiMessages" class="messages">
+          <p><strong>PCW AI:</strong> Ask me something about the site.</p>
+        </div>
+        <div class="chat-row">
+          <input id="aiInput" placeholder="Ask PCW AI..." />
+          <button class="small-btn" onclick="askAI()">Ask</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="modal" class="modal hidden" onclick="closeModal(event)">
+    <div class="modal-box">
+      <button class="close" onclick="closeModal()">×</button>
+      <h2 id="modalTitle"></h2>
+      <p>This section is ready for you to add detailed Rivals information.</p>
+    </div>
+  </div>
+
+  <footer>
+    <p>PCW – THE RIVALS CLAN • Fan-made community website</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
